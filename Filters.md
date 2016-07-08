@@ -1,4 +1,3 @@
-# Filters #
 WP Fail2Ban Redux has a number of filters available to customize it behavior.
 
 ## `wp_fail2ban_redux_block_user_enumeration` ##

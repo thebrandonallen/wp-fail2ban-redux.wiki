@@ -1,4 +1,3 @@
-# Actions #
 WP Fail2Ban Redux currently has one action available.
 
 ## `wp_fail2ban_redux_exit` ##
