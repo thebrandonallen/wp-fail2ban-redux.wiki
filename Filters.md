@@ -3,18 +3,18 @@ WP Fail2Ban Redux has a number of filters available to customize it behavior.
 ## `wp_fail2ban_redux_block_user_enumeration` ##
 This filter is used to block user enumeration attempts, and is passed `false` by default. Attackers use enumeration in hopes of discovering valid usernames to brute-force.
 
-*Note: This should only be used if you are using pretty permalinks. Otherwise, anyone who visits an author page runs the risk of being blocked.*
+*Note: This should only be used if pretty permalinks are enabled. Otherwise, anyone who visits an author page runs the risk of being blocked.*
 
 Example usage:
 
 	// Block user enumeration attempts.
 	add_filter( 'wp_fail2ban_redux_block_user_enumeration', '_return_true' );
 
-Enumeration attempts will result in the following line added to your system log:
+Enumeration attempts will result in the following line added to the system log:
 `Blocked user enumeration attempt from 192.168.1.1`
 
 ## `wp_fail2ban_redux_blocked_users` ##
-This filter passes an empty array by default. In this scenario, no further processing will occur. If you would like to block a list of users, you can pass an array of usernames.
+This filter passes an empty array by default. In this scenario, no further processing will occur. Blocking certain users is as simple as returning an array of usernames to block.
 
 *Note: As of WP 4.4, this could also mean that an email address will be passed as a username. In general, one would only be returning an array of usernames, but targeted attacks may result in authentication attempts using an email address.*
 
@@ -28,7 +28,7 @@ Example usage:
 	}
 	add_filter( 'wp_fail2ban_redux_blocked_users', 'my_wp_fail2ban_redux_blocked_users' );
 
-A match will result in the following line added to your system log:
+A match will result in the following line added to the system log:
 `Blocked authentication attempt for 'admin' from 192.168.1.1`
 
 ## `wp_fail2ban_redux_blocked_users_not_in` ##
@@ -39,11 +39,11 @@ Example usage (based on the `wp_fail2ban_redux_blocked_users` example):
 	// Block authentication attempts not against the 'admin' user.
 	add_filter( 'wp_fail2ban_redux_blocked_users_not_in', '_return_true' );
 
-A match will result in the following line added to your system log:
+A match will result in the following line added to the system log:
 `Blocked authentication attempt for 'admin' from 192.168.1.1`
 
 ## `wp_fail2ban_redux_exit_message` ##
-This filter is used to customize the exit message displayed when `exit()` is called. This filter is also passed an optional parameter, `$action`, that allows you to customize based on the current logging action being taken.
+This filter is used to customize the exit message displayed when `exit()` is called. This filter is also passed an optional parameter, `$action`, that allows customization based on the current logging action being taken.
 
 Example usage:
 
@@ -64,7 +64,7 @@ Example usage:
 	// Log pingback requests.
 	add_filter( 'wp_fail2ban_redux_log_pingbacks', '_return_true' );
 
-Enumeration attempts will result in the following line added to your system log:
+Enumeration attempts will result in the following line added to the system log:
 `Pingback requested for 'http://example.com/the-page-being-pinged/' from 192.168.1.1'`
 
 ## `wp_fail2ban_redux_log_spam_comments` ##
@@ -75,11 +75,11 @@ Example usage:
 	// Log spammed comments.
 	add_filter( 'wp_fail2ban_redux_log_spam_comments', '_return_true' );
 
-Enumeration attempts will result in the following line added to your system log:
+Enumeration attempts will result in the following line added to the system log:
 `Spammed comment from 192.168.1.1`
 
 ## `wp_fail2ban_redux_openlog_indent` ##
-This filter is used to customize the `$indent` argument passed to `openlog()`. This filter passes `wp(example.com)` by default, where 'example.com' is your actual `HTTP_HOST` environment variable. To remain compatible with the Fail2Ban filters recommended by this plugin and *WP fail2ban*, you should keep/use the 'wp' prefix. This filter is also passed an optional parameter, `$action`, that allows you to customize based on the current logging action being taken.
+This filter is used to customize the `$indent` argument passed to `openlog()`. This filter passes `wp(example.com)` by default, where 'example.com' is the actual `HTTP_HOST` environment variable. To remain compatible with the Fail2Ban filters recommended by this plugin and *WP fail2ban*, the 'wp' prefix should be retained. This filter is also passed an optional parameter, `$action`, that allows customization based on the current logging action being taken.
 
 [See PHP's openlog() documentation](https://secure.php.net/manual/function.openlog.php)
 
@@ -92,7 +92,7 @@ Example usage:
 	add_filter( 'wp_fail2ban_redux_openlog_indent', 'my_wp_fail2ban_redux_openlog_indent' );
 
 ## `wp_fail2ban_redux_openlog_option` ##
-This filter is used to customize the `$option` argument passed to `openlog()`. This filter passes `LOG_NDELAY|LOG_PID` by default. This filter is also passed an optional parameter, `$action`, that allows you to customize based on the current logging action being taken.
+This filter is used to customize the `$option` argument passed to `openlog()`. This filter passes `LOG_NDELAY|LOG_PID` by default. This filter is also passed an optional parameter, `$action`, that allows customization based on the current logging action being taken.
 
 [See PHP's openlog() documentation](https://secure.php.net/manual/function.openlog.php)
 
@@ -105,7 +105,7 @@ Example usage:
 	add_filter( 'wp_fail2ban_redux_openlog_option', 'my_wp_fail2ban_redux_openlog_option' );
 
 ## `wp_fail2ban_redux_openlog_facility` ##
-This filter is used to customize the `$facility` argument passed to `openlog()`. This filter passes `LOG_AUTH` by default. This filter is also passed an optional parameter, `$action`, that allows you to customize based on the current logging action being taken. The `$action` parameter is particularly helpful here, as some logging events pass a value other than `LOG_AUTH`.
+This filter is used to customize the `$facility` argument passed to `openlog()`. This filter passes `LOG_AUTH` by default. This filter is also passed an optional parameter, `$action`, that allows customization based on the current logging action being taken. The `$action` parameter is particularly helpful here, as some logging events pass a value other than `LOG_AUTH`.
 
 [See PHP's openlog() documentation](https://secure.php.net/manual/function.openlog.php)
 
