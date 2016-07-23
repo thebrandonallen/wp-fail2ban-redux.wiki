@@ -19,7 +19,7 @@ The below example rule is based on [Simple Honeypot](https://gist.github.com/tre
 			if ( isset( $_POST['sh'] ) && ! empty( $_POST['sh'] ) ) {
 				WP_Fail2Ban_Redux_Log::openlog( 'simple_honeypot' );
 				WP_Fail2Ban_Redux_Log::syslog( 'Bot in the Honeypot' );
-				WP_Fail2Ban_Redux_Log::exit( 'simple_honeypot' );
+				WP_Fail2Ban_Redux_Log::_exit( 'simple_honeypot' );
 			}
 		}
 		add_action( 'pre_comment_on_post', 'sh_pre_comment_on_post' );
