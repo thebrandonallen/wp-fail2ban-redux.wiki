@@ -49,7 +49,7 @@ Example usage:
 
 	// Customize the exit() message.
 	function my_wp_fail2ban_redux_exit_message( $message, $action ) {
-		if ( 'redirect_canonical' === $action ) {
+		if ( 'user_enumeration' === $action ) {
 			$message = "Don't do that! User enumeration is not allowed.";
 		}
 		return $message;

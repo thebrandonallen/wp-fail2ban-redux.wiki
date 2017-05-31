@@ -7,7 +7,7 @@ Example usage:
 
 	// Returns a 404 header on user enumeration attempts.
 	function my_wp_fail2ban_redux_exit( $action ) {
-		if ( 'redirect_canonical' === $action ) {
+		if ( 'user_enumeration' === $action ) {
 			ob_end_clean();
 			header( 'HTTP/1.1 404 Not Found' );
 			header( 'Content-Type: text/plain' );
