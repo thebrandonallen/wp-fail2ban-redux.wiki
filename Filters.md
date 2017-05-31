@@ -43,11 +43,11 @@ A match will result in the following line added to the system log:
 `Blocked authentication attempt for 'admin' from 192.168.1.1`
 
 ## `wp_fail2ban_redux_exit_message` ##
-This filter is used to customize the exit message displayed when `exit()` is called. This filter is also passed an optional parameter, `$action`, that allows customization based on the current logging action being taken.
+This filter is used to customize the `$message` parameter passed to `wp_die()` when `_exit()` is called. This filter is also passed an optional parameter, `$action`, that allows customization based on the current logging action being taken.
 
 Example usage:
 
-	// Customize the exit() message.
+	// Customize the `_exit()` message.
 	function my_wp_fail2ban_redux_exit_message( $message, $action ) {
 		if ( 'user_enumeration' === $action ) {
 			$message = "Don't do that! User enumeration is not allowed.";
@@ -55,6 +55,37 @@ Example usage:
 		return $message;
 	}
 	add_filter( 'wp_fail2ban_redux_exit_message', 'my_wp_fail2ban_redux_exit_message', 10, 2 );
+
+## `wp_fail2ban_redux_exit_title` ##
+This filter is used to customize the `$title` parameter passed to `wp_die()` when `_exit()` is called. This filter is also passed an optional parameter, `$action`, that allows customization based on the current logging action being taken.
+
+Example usage:
+
+	// Customize the `_exit()` page title.
+	function my_wp_fail2ban_redux_exit_title( $title, $action ) {
+		if ( 'user_enumeration' === $action ) {
+			$title = "Don't do that!";
+		}
+		return $title;
+	}
+	add_filter( 'wp_fail2ban_redux_exit_title', 'my_wp_fail2ban_redux_exit_title', 10, 2 );
+
+## `wp_fail2ban_redux_exit_wp_die_args` ##
+This filter is used to customize the `$args` parameter of `wp_die()` when `_exit()` is called. This filter is also passed an optional parameter, `$action`, that allows customization based on the current logging action being taken.
+
+Example usage:
+
+	// Customize the `wp_die()` arguments.
+	function my_wp_fail2ban_redux_exit_wp_die_args( $args, $action ) {
+		if ( 'user_enumeration' === $action ) {
+			$args = array(
+				'response' => 404,
+			);
+		}
+		return $args;
+	}
+	add_filter( 'wp_fail2ban_redux_exit_wp_die_args', 'my_wp_fail2ban_redux_exit_wp_die_args', 10, 2 );
+
 
 ## `wp_fail2ban_redux_log_pingbacks` ##
 This filter is used to log pingback requests, and is passed `false` by default.
