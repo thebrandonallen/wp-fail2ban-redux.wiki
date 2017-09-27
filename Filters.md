@@ -8,7 +8,7 @@ This filter is used to block user enumeration attempts, and is passed `false` by
 Example usage:
 
 	// Block user enumeration attempts.
-	add_filter( 'wp_fail2ban_redux_block_user_enumeration', '_return_true' );
+	add_filter( 'wp_fail2ban_redux_block_user_enumeration', '__return_true' );
 
 Enumeration attempts will result in the following line added to the system log:
 `Blocked user enumeration attempt from 192.168.1.1`
@@ -37,7 +37,7 @@ This filter is a companion to `wp_fail2ban_redux_blocked_users`. *WP fail2ban* u
 Example usage (based on the `wp_fail2ban_redux_blocked_users` example):
 
 	// Block authentication attempts not against the 'admin' user.
-	add_filter( 'wp_fail2ban_redux_blocked_users_not_in', '_return_true' );
+	add_filter( 'wp_fail2ban_redux_blocked_users_not_in', '__return_true' );
 
 A match will result in the following line added to the system log:
 `Blocked authentication attempt for 'admin' from 192.168.1.1`
@@ -93,7 +93,7 @@ This filter is used to log pingback requests, and is passed `false` by default.
 Example usage:
 
 	// Log pingback requests.
-	add_filter( 'wp_fail2ban_redux_log_pingbacks', '_return_true' );
+	add_filter( 'wp_fail2ban_redux_log_pingbacks', '__return_true' );
 
 Enumeration attempts will result in the following line added to the system log:
 `Pingback requested for 'http://example.com/the-page-being-pinged/' from 192.168.1.1'`
@@ -104,7 +104,7 @@ This filter is used to log spammed comment events, and is passed `false` by defa
 Example usage:
 
 	// Log spammed comments.
-	add_filter( 'wp_fail2ban_redux_log_spam_comments', '_return_true' );
+	add_filter( 'wp_fail2ban_redux_log_spam_comments', '__return_true' );
 
 Enumeration attempts will result in the following line added to the system log:
 `Spammed comment from 192.168.1.1`
